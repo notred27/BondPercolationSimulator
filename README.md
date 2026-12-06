@@ -40,9 +40,37 @@ Python is required to run this project. To install the necessary libraries, firs
 pip install -r requirements.txt
 ```
 
+To explore the interactive simulations:
+```
+python Interactive/InteractiveGraphs.py
+python Interactive/CompleteGraphs.py
+```
+
+To plot the saved estimates, run the plotting scripts from their folder, since they read the `.csv` files by relative path:
+```
+cd PlotEstimates
+python plot_data.py
+python plot_cg_data.py
+```
+
+## Project Layout
+
 - **Interactive**: Contains the code for interactive simulations such as
-  -  `InteractiveGraph.py` which simulates bond percolation on the square, triangle, and cube lattices, and
+  -  `InteractiveGraphs.py` which simulates bond percolation on the square, triangle, and cube lattices, and
   -  `CompleteGraphs.py` which simulates bond percolation on a complete graph (a.k.a., the Erdős–Rényi model)
 
 - **GenerateData**: Contains scripts to simulate bond percolation on different lattices and generate `.csv` files containing this data
 - **PlotEstimates**: Contains scripts to plot calculated estimates alongside the known values of $p_c$
+
+## Simulation Settings
+
+The scripts in `GenerateData` are currently set to:
+
+| Script | Graph size | Values of p | Trials per value |
+| --- | :---: | :---: | :---: |
+| `square_sim.py` | 200 × 200 | 30, from 0.1 to 0.9 | 30 |
+| `triangle_sim.py` | 200 × 200 | 30, from 0.1 to 1.0 | 30 |
+| `cube_sim.py` | 35 × 35 × 35 | 30, from 0.1 to 0.4 | 30 |
+| `cg_sim.py` | 150 vertices | 1000, from 0 to 0.15 | 100 |
+
+The lattice scripts record the mean size of the cluster containing the center vertex. The complete graph script records the mean fraction of vertices in the largest component.
